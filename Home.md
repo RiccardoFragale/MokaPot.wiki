@@ -8,9 +8,9 @@ The backend is organized in ```Features```. Every ```Action``` in the frontend c
 
 - ### Controller actions will contain the communication logic / the UI flow and ```only one feature per action```
 - ### Features ```cannot be nested``` and ```cannot use Services```
-- ### All Features, Units, Services and Business Objects can use Helpers (helpers can be static eventually)
+- ### All Features, Units, Services and Domain Objects can use Helpers (helpers can be static eventually)
 
-#### Example:
+#### Example 1:
 
 ``` csharp
 public ActionResult MakeEspresso()
@@ -30,10 +30,10 @@ Every ```Feature``` will call one or more ```Units``` which will contain the imp
 
 - ### A Feature can use a single unit or multiple units
 - ### Units ```cannot be nested```
-- ### Only Units can use ```Services``` or ```Business Objects``` (as per OOP/DDD)
-- ### All Features, Units, Services and Business Objects can use Helpers (helpers can be static eventually)
+- ### Only Units can use ```Services``` or ```Domain Objects``` (as per OOP/DDD)
+- ### All Features, Units, Services and Domain Objects can use Helpers (helpers can be static eventually)
 
-#### Example:
+#### Example 2:
 
 ``` csharp
 public class EspressoFeature : IEspressoFeature
@@ -53,21 +53,21 @@ public class EspressoFeature : IEspressoFeature
 
 ## Implementation strategy: Services
 
-A ```Unit``` uses one or more ```Services``` to retrieve or persist data and one or more ```Business Objects``` to modify the state. A ```Service``` contains the logic necessary to handle retrieve or persist data but cannot alter the state of a ```Business Object```:
+A ```Unit``` uses one or more ```Services``` to retrieve or persist data and one or more ```Domain Objects (entities)``` to modify the state. A ```Service``` contains the logic necessary to handle retrieve or persist data but cannot alter the state of a ```Domain Object```:
 
 ![Services Image](./images/Services.PNG)
 
-- ### Units can use services and business objects
-- ### ```Business Objects (entities)```  cannot have access to any service
+- ### Units can use services and Domain objects
+- ### ```Domain Objects (entities)```  cannot have access to any service
 
-#### Example:
+#### Example 3:
 
 ``` csharp
     public class EspressoUnit : IEspressoUnit
     {
         public UnitResult Execute(int coffeeGrams, int waterMl)
         {
-            var coffeeMachine = new CoffeeMachine();    //DDD Business Object (entity)
+            var coffeeMachine = new CoffeeMachine();    //DDD Domain Object (entity)
             if (coffeeMachine.IsClean)
             {
                 coffeeMachine.SetCoffee(coffeeGrams);
@@ -94,6 +94,13 @@ A ```Unit``` uses one or more ```Services``` to retrieve or persist data and one
     }
 
 ```
+
+## Implementation strategy: Domain Objects (entities)
+
+Regarding the Entities, I've adopted the DDD approach.
+The Entity ```CoffeeMachineEntity``` contains the data and the related code to alter the state consistently. An Entity cannot reference any service or perform ```data-persistence``` operations. Entities are used inside the ```Unit``` classes only (see ```'Example 3'```).
+
+#### Example 4:
 
 ``` csharp
     /// <summary>
@@ -130,6 +137,6 @@ A ```Unit``` uses one or more ```Services``` to retrieve or persist data and one
 
 ```
 
-#### Full diagram:
+## Full diagram:
 
 ![Services Image](./images/full_diagram.PNG)
