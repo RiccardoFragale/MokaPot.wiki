@@ -29,7 +29,7 @@ Every ```Feature``` will call one or more ```Units``` which will contain the imp
 ![Units Image](./images/units.PNG)
 
 - ### A Feature can use a single unit or multiple units
-- ### Units ```cannot be nested```
+- ### Units ```can be nested```
 - ### Only Units can use ```Services``` or ```Domain Objects``` (as per OOP/DDD)
 - ### All Features, Units, Services and Domain Objects can use Helpers (helpers can be static eventually)
 
